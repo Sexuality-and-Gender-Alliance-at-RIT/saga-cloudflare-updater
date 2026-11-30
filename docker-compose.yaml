@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       - CLOUDFLARE_API_TOKEN=${CF_TOKEN_SAGA}
-      - DOMAINS=rit-saga.gay
+      - DOMAINS=rit-saga.gay,office.rit-saga.gay,cloud.rit-saga.gay
       - PROXIED=true
       - IP6_PROVIDER=none
       - TZ=America/New_York
