@@ -3,6 +3,8 @@ services:
     image: favonia/cloudflare-ddns:latest
     container_name: saga-cloudflare-ddns
     restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     environment:
       - CLOUDFLARE_API_TOKEN=${CF_TOKEN_SAGA}
       - DOMAINS=rit-saga.gay,office.rit-saga.gay,cloud.rit-saga.gay,whiteboard.rit-saga.gay
@@ -15,6 +17,8 @@ services:
     image: favonia/cloudflare-ddns:latest
     container_name: saga-unproxied-cloudflare-ddns
     restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     environment:
       - CLOUDFLARE_API_TOKEN=${CF_TOKEN_SAGA}
       - DOMAINS=play.rit-saga.gay
