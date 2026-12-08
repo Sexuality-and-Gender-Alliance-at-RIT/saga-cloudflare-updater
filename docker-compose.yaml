@@ -26,3 +26,26 @@ services:
       - IP6_PROVIDER=none
       - TZ=America/New_York
       - UPDATE_CRON=@every 5m
+  cloudflare-git-sync:
+    image: docker:cli
+    container_name: cloudflare-git-sync
+    restart: unless-stopped
+    working_dir: /repo
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/repo
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        apk add --no-cache git &&
+        git config --global --add safe.directory /repo &&
+        while true; do
+          git fetch origin main &&
+          if [ "$$(git rev-parse HEAD)" != "$$(git rev-parse origin/main)" ]; then
+            echo "$$(date): Update found, pulling and restarting..." &&
+            git pull origin main &&
+            docker compose up -d
+          fi
+          sleep 300
+        done
